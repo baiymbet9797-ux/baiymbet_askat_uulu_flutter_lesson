@@ -248,7 +248,7 @@ class ContacktPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('Контакты')),
       body: Center(
-        child: Text('Список Контактов', style: TextStyle(fontSize: 24)),
+        child: Text('Список Контактов.', style: TextStyle(fontSize: 24)),
       ),
     );
   }
