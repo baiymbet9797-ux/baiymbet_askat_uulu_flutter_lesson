@@ -28,9 +28,9 @@ class AppData {
       id: '1',
       name: 'Устричный соус',
       category: 'Устричный соус',
-      price: 'Цена',
-      volume: 'Объем товара',
-      perBox: 'Количество шт в коробке',
+      price: 320,
+      volume: '2.27кг',
+      perBox: 4,
     ),
   ];
 }

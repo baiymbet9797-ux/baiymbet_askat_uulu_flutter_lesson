@@ -3,7 +3,7 @@ class SauceProduct {
   String name;
   String category;
   int price;
-  int volume;
+  String volume;
   int perBox;
   bool inStock;
 
