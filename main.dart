@@ -1,9 +1,7 @@
-//import 'package:baiymbet_askat_uulu_2/telegramApp.dart';
-//import 'package:baiymbet_askat_uulu_2/themeApp.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(TelegramApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
