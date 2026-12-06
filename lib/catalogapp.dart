@@ -1,8 +1,8 @@
   import 'package:flutter/material.dart';
 
-  void main() => runApp(Catalog());
+  void main() => runApp(CatalogApp());
 
-  class Catalog extends StatelessWidget {
+  class CatalogApp extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
       return MaterialApp(debugShowCheckedModeBanner: false, home: CatalogPage());
