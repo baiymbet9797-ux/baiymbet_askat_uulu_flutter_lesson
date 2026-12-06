@@ -11,7 +11,9 @@
 
   class CatalogPage extends StatelessWidget {
     final List<Map<String, dynamic>> items = [
-      {'icon': Icons.book, 'title': 'Item 1: Книга', 'desc': 'Гарри Потер'},
+      {'icon': Icons.book, 
+      'title': 'Item 1: Книга', 
+      'desc': 'Гарри Потер'},
       {
         'icon': Icons.checkroom,
         'title': 'Item 2: Головной убор',
