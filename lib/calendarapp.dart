@@ -54,8 +54,10 @@ class _EventCalendarPageState extends State<EventCalendarPage> {
               }
               setState(() {
                 final key = _normalDate(_selectedDay!);
-                _events[key] = [...(_events[key] ?? []),
-                controller.text.trim(),];
+                _events[key] = [
+                  ...(_events[key] ?? []),
+                  controller.text.trim(),
+                ];
               });
               Navigator.pop(context);
             },
@@ -139,15 +141,67 @@ class _EventCalendarPageState extends State<EventCalendarPage> {
                     itemCount: selectedEvents.length,
                     itemBuilder: (context, index) {
                       return ListTile(
-                        leading: Icon(Icons.event_note, color: Colors.blue
-                        ),
+                        leading: Icon(Icons.event_note, color: Colors.blue),
                         title: Text(selectedEvents[index]),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              onPressed: () => showEditDialog(index),
+                              icon: Icon(Icons.edit, color: Colors.blue),
+                            ),
+
+                            IconButton(
+                              icon: Icon(Icons.delete, color: Colors.red),
+                              onPressed: () {
+                                setState(() {
+                                  final key = _normalDate(_selectedDay!);
+                                  _events[key]?.removeAt(index);
+
+                                  if (_events[key]!.isEmpty) {
+                                    _events.remove(key);
+                                  }
+                                });
+                              },
+                            ),
+                          ],
+                        ),
                       );
                     },
                   ),
           ),
         ],
       ),
+    );
+  }
+
+  void showEditDialog(int index) {
+    final key = _normalDate(_selectedDay!);
+    final currentText = _events[key]![index];
+    final controller = TextEditingController(text: currentText);
+    showDialog(
+      context: context,
+      builder: ((context) => AlertDialog(
+        title: Text('Изменить событие'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: 'Введите новое событие'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text('Отмена')),
+          ElevatedButton(
+            onPressed: () {
+              if (controller.text.trim().isEmpty) return;
+              setState(() {
+                _events[key]![index] = controller.text.trim();
+              });
+              Navigator.pop(context);
+            },
+            child: Text('Сохранить'),
+          ),
+        ],
+      )),
     );
   }
 }
